@@ -1,0 +1,73 @@
+<div class="container-fluid">
+  <div class="row">
+    <div class="col bg-dark text-white">
+      <a class="navbar-brand">My Profile</a>
+      <cart-summary></cart-summary>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-3 p-2">
+      <button class="btn btn-block btn-primary m-t-3" routerLink="/home">
+       Home
+      </button>
+      <button class="btn btn-block btn btn-info m-t-3" routerLink="/about">
+        About
+      </button>
+      <button class="btn btn-block btn btn-dark m-t-3" routerLink="/project">
+        Projects / Portfolio
+      </button>
+
+      <button class="btn btn-block btn btn-success m-t-3" routerLink="/skills">
+        Skills / Tech Stack
+      </button>
+
+      <button class="btn btn-block btn btn-secondary  m-t-3" routerLink="/contact">
+        Contact
+      </button>
+    </div>
+
+    <div class="col-9 p-2">
+      <div *ngFor="let product of products" class="card m-1 p-1 bg-light">
+        <h4>
+          {{ product.name }}
+          <span class="badge badge-pill badge-primary float-right">
+            {{ product.price | currency : "USD" : "symbol" : "2.2-2" }}
+          </span>
+        </h4>
+        <div class="card-text bg-white p-1">
+          {{ product.description }}
+          <button
+            class="btn btn-success btn-sm float-right"
+            (click)="addProductToCart(product)"
+          >
+            Add To Cart
+          </button>
+        </div>
+      </div>
+
+      <div class="form-inline float-left mr-1">
+        <select
+          class="form-control"
+          [value]="productsPerPage"
+          (change)="changePageSize($event)"
+        >
+          <option value="3">3 per Page</option>
+          <option value="4">4 per Page</option>
+          <option value="6">6 per Page</option>
+          <option value="8">8 per Page</option>
+        </select>
+      </div>
+
+      <div class="btn-group float-right">
+        <button
+          *ngFor="let page of pageNumbers"
+          (click)="changePage(page)"
+          class="btn btn-outline-primary"
+          [class.active]="page == selectedPage"
+        >
+          {{ page }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
